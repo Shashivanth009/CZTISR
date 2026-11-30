@@ -147,7 +147,7 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
                             <Shield size={28} className="text-cyber-neon" />
                         </div>
                     </div>
-                    <h1 className="text-xl font-bold tracking-[0.3em] text-white text-glow">UNABATE</h1>
+                    <h1 className="text-xl font-bold tracking-[0.3em] text-white text-glow">CZTISR</h1>
                     <h2 className="text-xs tracking-[0.5em] text-cyber-neon mt-1">ZERO TRUST AUTHENTICATION</h2>
                 </div>
 
@@ -282,7 +282,7 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
                                 <span className="text-[10px] text-cyber-blue tracking-wider font-bold">TOTP AUTHENTICATOR VERIFICATION</span>
                             </div>
                             <div className="text-[10px] text-gray-400">
-                                Open your <span className="text-white">Authenticator App</span> and enter the 6-digit code for <span className="text-cyber-neon">unabate ({userInfo?.username})</span>.
+                                Open your <span className="text-white">Authenticator App</span> and enter the 6-digit code for <span className="text-cyber-neon">CZTISR ({userInfo?.username})</span>.
                             </div>
                             <div className="mt-2 text-[9px] text-gray-600 italic">
                                 Code rotates every 30 seconds • RFC 6238 compliant

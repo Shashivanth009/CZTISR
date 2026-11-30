@@ -4,30 +4,30 @@ services:
   # --- Data Layer ---
   postgres:
     image: postgres:15-alpine
-    container_name: unabate-postgres
+    container_name: cztisr-postgres
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: securepassword
-      POSTGRES_DB: unabate_db
+      POSTGRES_DB: cztisr_db
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - unabate-net
+      - cztisr-net
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U admin -d unabate_db" ]
+      test: [ "CMD-SHELL", "pg_isready -U admin -d cztisr_db" ]
       interval: 10s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: unabate-redis
+    container_name: cztisr-redis
     ports:
       - "6379:6379"
     networks:
-      - unabate-net
+      - cztisr-net
     healthcheck:
       test: [ "CMD", "redis-cli", "ping" ]
       interval: 10s
@@ -39,9 +39,9 @@ services:
     build:
       context: ./backend
       dockerfile: identity/Dockerfile
-    container_name: unabate-identity
+    container_name: cztisr-identity
     environment:
-      DATABASE_URL: postgresql://admin:securepassword@postgres:5432/unabate_db
+      DATABASE_URL: postgresql://admin:securepassword@postgres:5432/cztisr_db
       REDIS_URL: redis://redis:6379/0
       SECRET_KEY: supersecretkey
       SMTP_EMAIL: ${SMTP_EMAIL:-}
@@ -54,14 +54,14 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - unabate-net
+      - cztisr-net
 
   # --- Policy Enforcement & Gateway (Layer 2) ---
   gateway-service:
     build:
       context: ./backend
       dockerfile: gateway/Dockerfile
-    container_name: unabate-gateway
+    container_name: cztisr-gateway
     environment:
       IDENTITY_SERVICE_URL: http://identity-service:8000
       REDIS_URL: redis://redis:6379/0
@@ -74,37 +74,37 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - unabate-net
+      - cztisr-net
 
   # --- Cyber Defense & Simulation (Layer 3) ---
   defense-service:
     build:
       context: ./backend
       dockerfile: defense/Dockerfile
-    container_name: unabate-defense
+    container_name: cztisr-defense
     environment:
-      DATABASE_URL: postgresql://admin:securepassword@postgres:5432/unabate_db
+      DATABASE_URL: postgresql://admin:securepassword@postgres:5432/cztisr_db
       REDIS_URL: redis://redis:6379/0
     depends_on:
       gateway-service:
         condition: service_started
     networks:
-      - unabate-net
+      - cztisr-net
 
   simulation-service:
     build:
       context: ./backend
       dockerfile: simulation/Dockerfile
-    container_name: unabate-simulation
+    container_name: cztisr-simulation
     environment:
       GATEWAY_URL: http://gateway-service:8000
     networks:
-      - unabate-net
+      - cztisr-net
 
 volumes:
   postgres_data:
 
 
 networks:
-  unabate-net:
+  cztisr-net:
     driver: bridge

@@ -102,7 +102,7 @@ function App() {
       {/* Sidebar */}
       <div className="w-56 border-r border-cyber-neon/20 bg-black/60 backdrop-blur-sm flex flex-col flex-shrink-0">
         <div className="p-4 border-b border-cyber-neon/20">
-          <h1 className="text-lg font-bold tracking-[0.25em] text-glow">UNABATE</h1>
+          <h1 className="text-lg font-bold tracking-[0.25em] text-glow">CZTISR</h1>
           <div className="text-[10px] tracking-[0.4em] text-cyber-neon/80">ZERO TRUST</div>
           <div className="mt-2 text-[10px] text-cyber-blue animate-pulse">● SYSTEM SECURE</div>
         </div>
